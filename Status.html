@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Status Page - Advanced Dev Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --background:#0d1b2a;
+  --card-bg:#112d4e;
+  --card-border:#2a3f6e;
+  --accent:#7b61ff;
+  --accent-hover:#a084ff;
+  --text:#f0f0f5;
+  --muted:#bfc9e6;
+  --green:#34d399;
+}
+body{
+  margin:0; font-family:"Poppins",sans-serif; background:var(--background); color:var(--text);
+}
+
+/* Header */
+header{
+  background:var(--card-bg); padding:1rem 2rem; border-bottom:1px solid var(--card-border);
+  text-align:center; font-size:1.5rem; color:var(--accent); font-weight:700;
+}
+
+/* Tab Bar */
+nav{
+  display:flex; justify-content:center; gap:1rem; background:#101e33; padding:.8rem; border-bottom:1px solid var(--card-border);
+}
+nav a{
+  color:var(--text); text-decoration:none; font-weight:500; transition:.15s;
+  padding:.4rem .8rem; border-radius:6px;
+}
+nav a:hover{ color:var(--accent-hover); background:rgba(123,97,255,.1); }
+
+/* Status cards */
+.status-container{ width:90%; max-width:800px; margin:2rem auto; display:flex; flex-direction:column; gap:1.2rem; }
+.status-card{
+  background:var(--card-bg); border:1px solid var(--card-border); border-radius:12px; padding:1rem 1.2rem;
+  display:flex; align-items:center; justify-content:space-between; transition:transform .15s;
+}
+.status-card:hover{ transform:translateY(-3px); box-shadow:0 6px 20px rgba(0,0,0,.4);}
+.status-info{ display:flex; align-items:center; gap:1rem; }
+.status-name{ font-weight:600; }
+.dot{ width:14px; height:14px; border-radius:50%; background:var(--green); display:inline-block; }
+.progress-wrapper{ width:200px; background:#1b2c4a; border-radius:8px; overflow:hidden; height:18px; }
+.progress-bar{ height:100%; background:var(--accent); text-align:right; padding-right:6px; color:#fff; font-size:.8rem; line-height:18px; transition:width .3s; border-radius:8px;}
+</style>
+</head>
+<body>
+
+<header>Product Status Page</header>
+
+<!-- Tab Bar -->
+<nav>
+  <a href="Untitled-1.html">Home</a>
+  <a href="store.html">Store</a>
+  <a href="Softwhere.html">Softwhere</a>
+  <a href="forms.html">Forms</a>
+  <a href="status.html" style="color:var(--accent-hover);">Status</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<div class="status-container" id="statusContainer">
+  <!-- Status items will be generated here -->
+</div>
+
+<script>
+const productsStatus = [
+  {name:"Engine6.0 Executor", type:"unc", percent:2},
+  {name:"Roblox Exesternal", type:"working"},
+  {name:"Windows Secuirty Softwhere", type:"working"},
+  {name:"Windows Wifi Secuirty", type:"working"},
+  {name:"Discord", type:"working"},
+  {name:"Website Api", type:"working"}
+];
+
+const container = document.getElementById('statusContainer');
+
+productsStatus.forEach(p=>{
+  const card = document.createElement('div');
+  card.className='status-card';
+  
+  const info = document.createElement('div');
+  info.className='status-info';
+  const name = document.createElement('span');
+  name.className='status-name';
+  name.textContent=p.name;
+  info.appendChild(name);
+  
+  if(p.type==='unc'){
+    const progressWrapper = document.createElement('div');
+    progressWrapper.className='progress-wrapper';
+    const bar = document.createElement('div');
+    bar.className='progress-bar';
+    bar.style.width=p.percent+'%';
+    bar.textContent=p.percent+'% UNC';
+    progressWrapper.appendChild(bar);
+    card.appendChild(info);
+    card.appendChild(progressWrapper);
+  } else {
+    const dot = document.createElement('span');
+    dot.className='dot';
+    const statusText = document.createElement('span');
+    statusText.style.marginLeft='6px';
+    statusText.textContent='Working';
+    const right = document.createElement('div');
+    right.style.display='flex'; right.style.alignItems='center';
+    right.appendChild(dot); right.appendChild(statusText);
+    card.appendChild(info);
+    card.appendChild(right);
+  }
+  
+  container.appendChild(card);
+});
+</script>
+
+</body>
+</html>

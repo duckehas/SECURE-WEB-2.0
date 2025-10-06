@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About - Advanced Dev Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --background:#0d1b2a;
+  --navbar-bg:#112d4e;
+  --card-bg:#112d4e;
+  --card-border:#2a3f6e;
+  --accent:#7b61ff;
+  --accent-hover:#a084ff;
+  --text:#f0f0f5;
+  --muted:#bfc9e6;
+}
+
+/* Base */
+body{
+  margin:0; font-family:"Poppins",sans-serif; background:var(--background); color:var(--text);
+}
+a{color:inherit; text-decoration:none;}
+*{box-sizing:border-box}
+
+/* Navbar */
+nav{
+  position:sticky; top:0; z-index:120;
+  background:var(--navbar-bg); display:flex; justify-content:space-between; align-items:center;
+  padding:1rem 3.5rem; box-shadow:0 2px 8px rgba(0,0,0,.45);
+}
+.logo{ color:var(--accent); font-weight:700; font-size:1.35rem; cursor:pointer }
+nav ul{ list-style:none; display:flex; gap:1.25rem; margin:0; padding:0; align-items:center}
+nav a{ color:var(--text); font-weight:600; position:relative }
+nav a::after{ content:''; position:absolute; left:0; bottom:-6px; height:2px; width:0; background:var(--accent); transition:width .22s }
+nav a:hover::after{ width:100% }
+
+/* Hero */
+.hero{
+  text-align:center; padding:4rem 1rem 2rem;
+}
+.hero h1{ font-size:2.6rem; margin:0; color:var(--accent); }
+.hero p{ margin:1rem auto 0; max-width:700px; color:var(--muted); font-size:1.05rem; line-height:1.6; }
+
+/* Section Cards */
+.section-container{ width:90%; max-width:1000px; margin:4rem auto; display:grid; gap:2rem; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)) }
+.card{
+  background:var(--card-bg); border:1px solid var(--card-border); border-radius:12px; padding:1.6rem;
+  transition:transform .18s, border-color .18s; box-shadow:0 6px 20px rgba(0,0,0,.3);
+}
+.card:hover{ transform:translateY(-6px); border-color:var(--accent); }
+
+/* Card Titles */
+.card h3{ margin:0 0 0.6rem; color:var(--accent) }
+.card p{ margin:0; color:var(--muted); line-height:1.5; }
+
+/* Team Section */
+.team-container{ width:90%; max-width:1000px; margin:4rem auto; display:grid; gap:2rem; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)) }
+.team-member{ background:var(--card-bg); border:1px solid var(--card-border); border-radius:12px; padding:1rem; text-align:center; transition:transform .18s }
+.team-member:hover{ transform:translateY(-5px); border-color:var(--accent) }
+.team-member img{ width:80px; height:80px; border-radius:50%; object-fit:cover; margin-bottom:.8rem; border:2px solid var(--accent); }
+.team-member h4{ margin:0; font-size:1.05rem; color:var(--accent); }
+.team-member p{ margin:.3rem 0 0; color:var(--muted); font-size:.9rem; }
+
+/* Footer */
+footer{ text-align:center; color:var(--muted); padding:2rem; margin-top:2rem }
+
+/* Responsive */
+@media(max-width:900px){
+  nav{padding:1rem 2rem}
+  .hero h1{font-size:2.2rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Engine6.0</div>
+  <ul>
+        <li><a href="Untitled-1.html">Home</a></li>
+        <li><a href="store.html">Store</a></li>
+        <li><a href="Softwhere.html">Softwhere</a></li>
+        <li><a href="Status.html">Status</a></li>
+        <li><a href="forms.html">Forum</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <h1>About Engine6.0</h1>
+  <p>Engine6.0 was made to make chest and we still do its one of our main products but we have changed we want to make Engine6.0 last not just be gone we are here to stay duckey the creator of Engine6.0 started by maing roblox scripts then it turned into cs2 and much more.</p>
+</section>
+
+<section class="section-container">
+  <div class="card">
+    <h3>Our Mission</h3>
+    <p>To provide developers with top-tier resources, tools, and guidance to accelerate their projects and enhance productivity.</p>
+  </div>
+  <div class="card">
+    <h3>Our Vision</h3>
+    <p>To become the leading hub for professional developers, fostering a community where innovation and collaboration thrive.</p>
+  </div>
+  <div class="card">
+    <h3>Why Choose Us</h3>
+    <p>We focus on quality, usability, and user experience. Our products are carefully curated for efficiency, aesthetics, and performance.</p>
+  </div>
+</section>
+
+<section class="team-container">
+  <div class="team-member">
+    <img src="https://image2url.com/images/1759721745996-7e9eb6f1-1b2b-4374-8bf6-5a4cb028bb03.png" alt="Team Member 1">
+    <h4>Duckey</h4>
+    <p>Founder & Lead Developer</p>
+  </div>
+  <div class="team-member">
+    <img src="https://image2url.com/images/1759721745996-7e9eb6f1-1b2b-4374-8bf6-5a4cb028bb03.png" alt="Team Member 2">
+    <h4>Duckey</h4>
+    <p>UI/UX Designer</p>
+  </div>
+  <div class="team-member">
+    <img src="https://image2url.com/images/1759721745996-7e9eb6f1-1b2b-4374-8bf6-5a4cb028bb03.png" alt="Team Member 3">
+    <h4>Duckey</h4>
+    <p>Backend Engineer</p>
+  </div>
+  <div class="team-member">
+    <img src="https://image2url.com/images/1759721745996-7e9eb6f1-1b2b-4374-8bf6-5a4cb028bb03.png" alt="Team Member 4">
+    <h4>Duckey</h4>
+    <p>Support & Community</p>
+  </div>
+</section>
+
+<footer>© 2025 Advanced Dev Hub. All rights reserved.</footer>
+
+</body>
+</html>

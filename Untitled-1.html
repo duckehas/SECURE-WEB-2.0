@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced Dev Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --background: #0d1b2a;       /* Dark blue background */
+    --navbar-bg: #112d4e;        /* Navbar background */
+    --accent: #7b61ff;           /* Light purple accent */
+    --accent-hover: #a084ff;     /* Button hover */
+    --text-light: #f0f0f5;       /* Main text */
+    --card-bg: #112d4e;          /* Feature card background */
+    --card-border: #2a3f6e;      /* Card border color */
+}
+
+/* Reset */
+* { margin:0; padding:0; box-sizing:border-box; font-family: 'Poppins', sans-serif; }
+body { background: var(--background); color: var(--text-light); scroll-behavior: smooth; overflow-x: hidden; }
+
+/* Canvas Background */
+#bgCanvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: -1;
+    background: linear-gradient(135deg, #0d1b2a, #1c1f4f);
+}
+
+/* Navbar */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 4rem;
+    background: var(--navbar-bg);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+nav .logo { font-size: 1.8rem; font-weight: 700; color: var(--accent); cursor: pointer; transition: 0.3s; display: flex; align-items: center; }
+nav .logo img { height: 32px; margin-right: 8px; vertical-align: middle; }
+nav .logo:hover { color: var(--accent-hover); }
+nav ul { list-style: none; display: flex; gap: 2rem; }
+nav ul li a {
+    text-decoration: none;
+    color: var(--text-light);
+    font-weight: 500;
+    padding: 0.3rem 0;
+    position: relative;
+    transition: 0.3s;
+}
+nav ul li a::after {
+    content: '';
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    background: var(--accent);
+    left: 0;
+    bottom: 0;
+    transition: 0.3s;
+}
+nav ul li a:hover::after { width: 100%; }
+nav ul li a:hover { color: var(--accent-hover); }
+
+/* Hero Section */
+.hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 100vh; /* full viewport height */
+    padding: 0 2rem;
+    position: relative;
+}
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    color: var(--text-light);
+    max-width: 600px;
+}
+/* Hero Button */
+button, .btn {
+    background: var(--accent);
+    color: var(--text-light);
+    border: none;
+    border-radius: 8px;
+    padding: 0.8rem 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+button:hover, .btn:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+}
+
+/* Advanced Scroll Indicator */
+.scroll-indicator {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 1.5rem;
+    cursor: pointer;
+    animation: float 2s infinite ease-in-out;
+}
+.scroll-indicator .circle {
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+.scroll-indicator .circle::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: bounceDot 1.5s infinite;
+}
+@keyframes bounceDot {
+    0%, 80%, 100% { transform: translateY(0); opacity: 1; }
+    40% { transform: translateY(10px); opacity: 0.5; }
+}
+@keyframes float {
+    0%, 50%, 100% { transform: translateY(0); }
+    25% { transform: translateY(5px); }
+    75% { transform: translateY(-5px); }
+}
+
+/* Features Section */
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    padding: 6rem 5% 4rem; /* more spacing from hero */
+}
+.feature-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 2rem;
+    transition: all 0.3s ease;
+}
+.feature-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+}
+.feature-card h3 {
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+    color: var(--accent);
+}
+.feature-card p {
+    color: var(--text-light);
+    font-size: 1rem;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 2rem;
+    background: var(--navbar-bg);
+    border-top: 1px solid var(--card-border);
+    color: #bbb;
+}
+
+/* Responsive */
+@media(max-width:768px){
+    nav { padding: 1rem 2rem; }
+    .hero h1 { font-size: 2.2rem; }
+    .hero p { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- Animated Background Canvas -->
+<canvas id="bgCanvas"></canvas>
+
+<!-- Navbar -->
+<nav>
+    <div class="logo">
+      <img src="https://image2url.com/images/1759721745996-7e9eb6f1-1b2b-4374-8bf6-5a4cb028bb03.png" alt="Logo">
+      Engine 6.0
+    </div>
+    <ul>
+        <li><a href="Untitled-1.html">Home</a></li>
+        <li><a href="store.html">Store</a></li>
+        <li><a href="Softwhere.html">Softwhere</a></li>
+        <li><a href="Status.html">Status</a></li>
+        <li><a href="forms.html">Forum</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+    <h1>Engine6.0</h1>
+    <p>Join the most professional dev community, access exclusive tools, and explore our premium store.</p>
+    <button onclick="window.location.href='store.html'">Explore Now</button>
+    <a href="#features" class="scroll-indicator">
+        <div class="circle"></div>
+    </a>
+</section>
+
+<!-- Features Section -->
+<section id="features" class="features">
+    <div class="feature-card">
+        <h3>Exclusive Tools</h3>
+        <p>Access the latest developer tools and scripts designed for professionals.</p>
+    </div>
+    <div class="feature-card">
+        <h3>Community Forum</h3>
+        <p>Engage in discussions, create threads, and collaborate with developers worldwide.</p>
+    </div>
+    <div class="feature-card">
+        <h3>Premium Store</h3>
+        <p>Explore advanced products and resources in our premium store.</p>
+    </div>
+    <div class="feature-card">
+        <h3>Guides & Tutorials</h3>
+        <p>Step-by-step guides and tutorials to boost your development skills.</p>
+    </div>
+    <div class="feature-card">
+        <h3>Dev Challenges</h3>
+        <p>Test your skills with coding challenges and professional exercises.</p>
+    </div>
+    <div class="feature-card">
+        <h3>Resources & Docs</h3>
+        <p>Access detailed documentation, templates, and helpful resources.</p>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    &copy; 2025 Advanced Dev Hub. All rights reserved.
+</footer>
+
+<!-- Background Script -->
+<script>
+const canvas = document.getElementById('bgCanvas');
+const ctx = canvas.getContext('2d');
+let width = canvas.width = window.innerWidth;
+let height = canvas.height = window.innerHeight;
+
+let dots = [];
+for (let i = 0; i < 100; i++) {
+    dots.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.6,
+        vy: (Math.random() - 0.5) * 0.6
+    });
+}
+
+function draw() {
+    ctx.clearRect(0, 0, width, height);
+    ctx.fillStyle = 'rgba(123, 97, 255, 0.8)';
+    for (let dot of dots) {
+        ctx.beginPath();
+        ctx.arc(dot.x, dot.y, 2, 0, Math.PI * 2);
+        ctx.fill();
+    }
+
+    for (let i = 0; i < dots.length; i++) {
+        for (let j = i + 1; j < dots.length; j++) {
+            let dx = dots[i].x - dots[j].x;
+            let dy = dots[i].y - dots[j].y;
+            let dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 120) {
+                ctx.strokeStyle = `rgba(123,97,255,${1 - dist / 120})`;
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(dots[i].x, dots[i].y);
+                ctx.lineTo(dots[j].x, dots[j].y);
+                ctx.stroke();
+            }
+        }
+    }
+
+    for (let dot of dots) {
+        dot.x += dot.vx;
+        dot.y += dot.vy;
+        if (dot.x < 0 || dot.x > width) dot.vx *= -1;
+        if (dot.y < 0 || dot.y > height) dot.vy *= -1;
+    }
+
+    requestAnimationFrame(draw);
+}
+
+window.addEventListener('resize', () => {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+});
+
+draw();
+</script>
+</body>
+</html>

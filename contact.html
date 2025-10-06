@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact - Engine6.0</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --background:#0d1b2a;
+  --navbar-bg:#112d4e;
+  --card-bg:#112d4e;
+  --card-border:#2a3f6e;
+  --accent:#7b61ff;
+  --accent-hover:#a084ff;
+  --text:#f0f0f5;
+  --muted:#bfc9e6;
+}
+
+/* Base */
+body{
+  margin:0; font-family:"Poppins",sans-serif; background:var(--background); color:var(--text);
+}
+*{box-sizing:border-box}
+a{color:inherit; text-decoration:none}
+
+/* Navbar */
+nav{
+  position:sticky; top:0; z-index:120;
+  background:var(--navbar-bg); display:flex; justify-content:space-between; align-items:center;
+  padding:1rem 3.5rem; box-shadow:0 2px 8px rgba(0,0,0,.45);
+}
+.logo{ color:var(--accent); font-weight:700; font-size:1.35rem; cursor:pointer }
+nav ul{ list-style:none; display:flex; gap:1.25rem; margin:0; padding:0; align-items:center}
+nav a{ color:var(--text); font-weight:600; position:relative }
+nav a::after{ content:''; position:absolute; left:0; bottom:-6px; height:2px; width:0; background:var(--accent); transition:width .22s }
+nav a:hover::after{ width:100% }
+
+/* Hero */
+.hero{
+  text-align:center; padding:3rem 1rem 2rem;
+}
+.hero h1{ font-size:2.6rem; margin:0; color:var(--accent); }
+.hero p{ margin:1rem auto 0; max-width:700px; color:var(--muted); font-size:1.05rem; line-height:1.6; }
+
+/* Form Section */
+.contact-section{
+  width:90%; max-width:900px; margin:3rem auto 4rem;
+  display:grid; grid-template-columns:1fr 1fr; gap:2rem;
+}
+.contact-info, .contact-form{
+  background:var(--card-bg); border:1px solid var(--card-border); border-radius:12px; padding:2rem; box-shadow:0 6px 20px rgba(0,0,0,.3);
+}
+.contact-info h3, .contact-form h3{ color:var(--accent); margin-top:0; }
+.contact-info p{ color:var(--muted); line-height:1.5; margin:.5rem 0; }
+.contact-form form{ display:flex; flex-direction:column; gap:1rem }
+.contact-form input, .contact-form textarea{
+  padding:.78rem 1rem; border-radius:8px; border:1px solid var(--card-border); background:var(--background); color:var(--text); outline:none;
+}
+.contact-form input:focus, .contact-form textarea:focus{ border-color:var(--accent); box-shadow:0 6px 20px rgba(123,97,255,.15); }
+.contact-form textarea{ resize:vertical; min-height:120px; }
+.contact-form button{
+  background:var(--accent); color:var(--text); border:none; padding:.78rem; border-radius:8px; cursor:pointer;
+  font-weight:700; transition:background .12s, transform .12s;
+}
+.contact-form button:hover{ background:var(--accent-hover); transform:translateY(-2px); }
+
+.success-message{
+  display:none; margin-top:1rem; color:#7bff85; font-weight:600; text-align:center;
+  animation:fadeIn .4s ease forwards;
+}
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(-5px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* Footer */
+footer{ text-align:center; color:var(--muted); padding:2rem; margin-top:2rem }
+
+/* Responsive */
+@media(max-width:900px){
+  .contact-section{ grid-template-columns:1fr }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Engine6.0</div>
+  <ul>
+        <li><a href="Untitled-1.html">Home</a></li>
+        <li><a href="store.html">Store</a></li>
+        <li><a href="Softwhere.html">Softwhere</a></li>
+        <li><a href="Status.html">Status</a></li>
+        <li><a href="forms.html">Forum</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <h1>Contact Us</h1>
+  <p>Have questions, suggestions, or feedback? Reach out to the Engine6.0 team below — we’re happy to help!</p>
+</section>
+
+<section class="contact-section">
+  <div class="contact-info">
+    <h3>Get in Touch</h3>
+    <p>Email: duckey5656@gmail.com</p>
+    <p>Phone: +1 (0000) 0000-0000</p>
+    <p>Address: None</p>
+    <p>We value your time and strive to respond to every message within 24 hours.</p>
+  </div>
+
+  <div class="contact-form">
+    <h3>Send a Message</h3>
+    <form id="contactForm">
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Your Email" required>
+      <input type="text" name="subject" placeholder="Subject" required>
+      <textarea name="message" placeholder="Message" required></textarea>
+      <button type="submit">Send Message</button>
+      <div id="successMessage" class="success-message">✅ Message Sent!</div>
+    </form>
+  </div>
+</section>
+
+<footer>© 2025 Engine6.0. All rights reserved.</footer>
+
+<script>
+// Security
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('keydown', e => {
+  if(e.ctrlKey && ['s','S','u','U','c','C'].includes(e.key)) e.preventDefault();
+  if(e.shiftKey && e.key==='I') e.preventDefault();
+});
+
+// Handle form submission
+document.getElementById('contactForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const formData = new FormData(e.target);
+  const data = {};
+  formData.forEach((v,k)=> data[k]=v);
+
+  const saved = JSON.parse(localStorage.getItem('messages')||'[]');
+  saved.push({...data, date:new Date().toLocaleString()});
+  localStorage.setItem('messages', JSON.stringify(saved));
+
+  // Show success message
+  const msg = document.getElementById('successMessage');
+  msg.style.display = 'block';
+
+  // Reset form after delay
+  e.target.reset();
+});
+</script>
+
+</body>
+</html>

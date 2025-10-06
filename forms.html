@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forms - Advanced Dev Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --background:#0d1b2a;
+  --card-bg:#112d4e;
+  --card-border:#2a3f6e;
+  --accent:#7b61ff;
+  --accent-hover:#a084ff;
+  --text:#f0f0f5;
+  --muted:#bfc9e6;
+}
+body {
+  margin:0;
+  font-family:"Poppins",sans-serif;
+  background:var(--background);
+  color:var(--text);
+}
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:1rem 2rem;
+  background:var(--card-bg);
+  border-bottom:1px solid var(--card-border);
+}
+header h1 {
+  margin:0;
+  font-size:1.5rem;
+  color:var(--accent);
+}
+nav {
+  display:flex;
+  justify-content:center;
+  gap:1rem;
+  background:#101e33;
+  padding:.8rem;
+  border-bottom:1px solid var(--card-border);
+}
+nav a {
+  color:var(--text);
+  text-decoration:none;
+  font-weight:500;
+  transition:.15s;
+}
+nav a:hover { color:var(--accent-hover); }
+button {
+  background:var(--accent);
+  color:var(--text);
+  border:none;
+  padding:.6rem 1rem;
+  border-radius:6px;
+  cursor:pointer;
+  font-weight:700;
+  transition:all .15s;
+}
+button:hover { background:var(--accent-hover); }
+
+#usernameModal, #threadModal, #threadViewModal {
+  position:fixed;
+  top:0;left:0;width:100%;height:100%;
+  background:rgba(0,0,0,.7);
+  display:flex;align-items:center;justify-content:center;
+  z-index:200;
+  display:none;
+}
+.modalContent {
+  background:var(--card-bg);
+  padding:2rem;
+  border-radius:12px;
+  width:90%;
+  max-width:600px;
+  max-height:90%;
+  overflow:auto;
+}
+.modalContent input, .modalContent textarea {
+  width:100%;
+  margin:.6rem 0;
+  padding:.6rem;
+  border-radius:6px;
+  border:1px solid var(--card-border);
+  background:var(--background);
+  color:var(--text);
+}
+
+.thread-card {
+  background:var(--card-bg);
+  border:1px solid var(--card-border);
+  border-radius:10px;
+  padding:1rem;
+  margin:1rem 2rem;
+  cursor:pointer;
+  transition:transform .15s,box-shadow .15s;
+}
+.thread-card:hover {
+  transform:translateY(-3px);
+  box-shadow:0 8px 30px rgba(0,0,0,.4);
+}
+.thread-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.thread-title {
+  color:var(--accent);
+  font-weight:700;
+  font-size:1.1rem;
+}
+.thread-meta {
+  color:var(--muted);
+  font-size:.85rem;
+}
+.comment-section { margin-top:1rem; }
+.comment {
+  display:flex;
+  align-items:flex-start;
+  gap:1rem;
+  border-top:1px solid var(--card-border);
+  padding:1rem 0;
+}
+.comment-avatar {
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#7b61ff,#a084ff);
+  flex-shrink:0;
+  overflow:hidden;
+}
+.comment-avatar img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:50%;
+}
+.comment-content {
+  background:#182b49;
+  padding:0.8rem 1rem;
+  border-radius:8px;
+  flex-grow:1;
+  transition:background .15s;
+}
+.comment-content:hover { background:#1d3360; }
+.comment-user {
+  font-weight:600;
+  color:var(--accent);
+  display:flex;
+  justify-content:space-between;
+  font-size:0.9rem;
+}
+.comment-user span {
+  color:var(--muted);
+  font-weight:400;
+  font-size:0.8rem;
+}
+.comment-text {
+  margin-top:.4rem;
+  color:var(--text);
+  font-size:0.9rem;
+  line-height:1.4;
+}
+.file-link {
+  display:block;
+  color:var(--accent-hover);
+  text-decoration:none;
+  margin-top:.3rem;
+  font-size:.85rem;
+}
+#topControls {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:1rem 2rem;
+}
+#trendingThreads { margin:1rem 2rem; }
+.trending-header {
+  color:var(--accent);
+  font-weight:700;
+  font-size:1.2rem;
+  margin-bottom:.5rem;
+}
+.trending-thread {
+  background:#1b2c4a;
+  padding:.6rem 1rem;
+  border-radius:8px;
+  margin:.3rem 0;
+  cursor:pointer;
+  transition:all .15s;
+}
+.trending-thread:hover { background:#22365d; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Forms Hub</h1>
+  <button id="createThreadBtn">Create Thread</button>
+</header>
+
+<nav>
+  <a href="Untitled-1.html">Home</a>
+  <a href="store.html">Store</a>
+  <a href="Softwhere.html">Softwhere</a></li>
+  <a href="forms.html" style="color:var(--accent-hover);">Forms</a>
+  <a href="status.html">Status</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<div id="topControls">
+  <span id="currentUser">User: <strong id="userDisplay">Guest</strong></span>
+  <div>
+    <button id="loginBtn">Login / Profile</button>
+    <button id="deleteAllBtn">Delete My Threads</button>
+  </div>
+</div>
+
+<div id="trendingThreads">
+  <div class="trending-header">🔥 Trending Threads</div>
+  <div id="trendingContainer"></div>
+</div>
+
+<div id="threadsContainer"></div>
+
+<!-- Username Modal -->
+<div id="usernameModal">
+  <div class="modalContent">
+    <h2>Choose a Username & Avatar</h2>
+    <input id="usernameInput" placeholder="Enter username">
+    <input type="file" id="avatarUpload" accept="image/*">
+    <div style="margin-top:.5rem;font-size:.9rem;color:var(--muted);">Optional: upload your profile picture</div>
+    <button id="usernameSubmit">Save</button>
+  </div>
+</div>
+
+<!-- Thread Creation Modal -->
+<div id="threadModal">
+  <div class="modalContent">
+    <h2>Create Thread</h2>
+    <input id="threadTitle" placeholder="Thread Title">
+    <textarea id="threadDesc" placeholder="Thread Description"></textarea>
+    <input type="file" id="threadFile">
+    <button id="threadSubmit">Post Thread</button>
+  </div>
+</div>
+
+<!-- Thread View Modal -->
+<div id="threadViewModal">
+  <div class="modalContent">
+    <button id="closeThreadView">Close</button>
+    <h2 id="viewThreadTitle"></h2>
+    <p id="viewThreadDesc"></p>
+    <div id="viewThreadFile"></div>
+    <h3>Comments</h3>
+    <div id="commentsContainer" class="comment-section"></div>
+    <textarea id="commentInput" placeholder="Write a comment..."></textarea>
+    <button id="commentSubmit">Add Comment</button>
+  </div>
+</div>
+
+<script>
+let threads = JSON.parse(localStorage.getItem('threads')) || [];
+let users = JSON.parse(localStorage.getItem('users')) || [];
+let userAvatars = JSON.parse(localStorage.getItem('userAvatars')) || {};
+let currentUser = localStorage.getItem('currentUser') || null;
+let activeThreadIndex = null;
+
+const userDisplay = document.getElementById('userDisplay');
+const threadsContainer = document.getElementById('threadsContainer');
+const trendingContainer = document.getElementById('trendingContainer');
+
+function updateUserDisplay() {
+  userDisplay.textContent = currentUser || "Guest";
+}
+updateUserDisplay();
+
+function saveAll() {
+  localStorage.setItem('threads', JSON.stringify(threads));
+  localStorage.setItem('users', JSON.stringify(users));
+  localStorage.setItem('userAvatars', JSON.stringify(userAvatars));
+}
+
+/* Utilities */
+function linkify(text){
+  return text.replace(/(https?:\/\/[^\s]+)/g, '<a href="$1" target="_blank">$1</a>');
+}
+
+/* Render Threads */
+function renderThreads(){
+  threadsContainer.innerHTML = '';
+  threads.sort((a,b)=> (b.comments?.length||0)-(a.comments?.length||0));
+  threads.forEach((t,i)=>{
+    const div = document.createElement('div');
+    div.className = 'thread-card';
+    div.dataset.index = i;
+    div.innerHTML = `
+      <div class="thread-header">
+        <span class="thread-title">${t.title}</span>
+        <span class="thread-meta">by ${t.user} | ${t.comments?.length||0} comments</span>
+      </div>
+      <p>${linkify(t.description)}</p>
+      ${t.file ? `<a class="file-link" href="${t.file}" target="_blank">${t.fileName}</a>` : ''}
+    `;
+    div.addEventListener('click',()=>openThread(i));
+    threadsContainer.appendChild(div);
+  });
+  renderTrending();
+}
+
+function renderTrending(){
+  trendingContainer.innerHTML='';
+  const trending = [...threads].sort((a,b)=> (b.comments?.length||0)-(a.comments?.length||0)).slice(0,5);
+  trending.forEach((t)=>{
+    const div=document.createElement('div');
+    div.className='trending-thread';
+    div.innerHTML=`${t.title} - ${t.comments?.length||0} comments`;
+    div.addEventListener('click',()=>openThread(threads.indexOf(t)));
+    trendingContainer.appendChild(div);
+  });
+}
+
+/* Thread View */
+function openThread(i){
+  activeThreadIndex = i;
+  const t = threads[i];
+  document.getElementById('viewThreadTitle').textContent = t.title;
+  document.getElementById('viewThreadDesc').innerHTML = linkify(t.description);
+  document.getElementById('viewThreadFile').innerHTML = t.file ? `<a class="file-link" href="${t.file}" target="_blank">${t.fileName}</a>` : '';
+  renderComments(t.comments||[]);
+  document.getElementById('threadViewModal').style.display='flex';
+}
+
+function renderComments(comments){
+  const container = document.getElementById('commentsContainer');
+  container.innerHTML = '';
+  comments.forEach(c=>{
+    const div = document.createElement('div');
+    div.className='comment';
+    const timestamp = new Date(c.time).toLocaleString();
+    const avatarUrl = c.avatar || userAvatars[c.user] || null;
+    const avatarHTML = avatarUrl ? `<img src="${avatarUrl}" alt="avatar">` : '';
+    div.innerHTML=`
+      <div class="comment-avatar">${avatarHTML}</div>
+      <div class="comment-content">
+        <div class="comment-user">${c.user} <span>${timestamp}</span></div>
+        <div class="comment-text">${linkify(c.text)}</div>
+      </div>`;
+    container.appendChild(div);
+  });
+}
+
+/* Username Modal */
+document.getElementById('loginBtn').addEventListener('click',()=> document.getElementById('usernameModal').style.display='flex');
+document.getElementById('usernameSubmit').addEventListener('click',()=>{
+  const name = document.getElementById('usernameInput').value.trim();
+  const fileEl = document.getElementById('avatarUpload');
+  if(!name){ alert('Enter username'); return; }
+  if(users.includes(name)){ alert('Username already exists'); return; }
+
+  if(fileEl.files[0]){
+    const reader = new FileReader();
+    reader.onload = e=>{
+      userAvatars[name] = e.target.result;
+      finalizeLogin(name);
+    };
+    reader.readAsDataURL(fileEl.files[0]);
+  } else finalizeLogin(name);
+});
+
+function finalizeLogin(name){
+  currentUser = name;
+  if(!users.includes(name)) users.push(name);
+  localStorage.setItem('currentUser', currentUser);
+  saveAll();
+  updateUserDisplay();
+  document.getElementById('usernameModal').style.display='none';
+}
+
+/* Thread Creation */
+document.getElementById('createThreadBtn').addEventListener('click',()=>{
+  if(!currentUser){ alert('Login first'); return; }
+  document.getElementById('threadModal').style.display='flex';
+});
+document.getElementById('threadSubmit').addEventListener('click',()=>{
+  const title = document.getElementById('threadTitle').value.trim();
+  const desc = document.getElementById('threadDesc').value.trim();
+  const fileEl = document.getElementById('threadFile');
+  if(!title||!desc){ alert('Fill title & description'); return; }
+
+  let newThread = {title, description:desc, user:currentUser, comments:[]};
+  if(fileEl.files[0]){
+    const reader = new FileReader();
+    reader.onload = e=>{
+      newThread.file = e.target.result;
+      newThread.fileName = fileEl.files[0].name;
+      threads.push(newThread);
+      saveAll(); renderThreads();
+    };
+    reader.readAsDataURL(fileEl.files[0]);
+  } else {
+    threads.push(newThread);
+    saveAll(); renderThreads();
+  }
+  document.getElementById('threadModal').style.display='none';
+});
+
+/* Commenting */
+document.getElementById('commentSubmit').addEventListener('click',()=>{
+  const text = document.getElementById('commentInput').value.trim();
+  if(!text){ alert('Enter a comment'); return; }
+  if(activeThreadIndex===null) return;
+  const t = threads[activeThreadIndex];
+  if(!t.comments) t.comments=[];
+  t.comments.push({
+    user:currentUser||'Guest',
+    text,
+    time:Date.now(),
+    avatar: userAvatars[currentUser] || null
+  });
+  saveAll();
+  renderComments(t.comments);
+  renderThreads();
+  document.getElementById('commentInput').value='';
+});
+
+/* Close Modals */
+document.getElementById('closeThreadView').addEventListener('click',()=> document.getElementById('threadViewModal').style.display='none');
+['usernameModal','threadModal','threadViewModal'].forEach(id=>{
+  const el=document.getElementById(id);
+  el.addEventListener('click',e=>{ if(e.target===el) el.style.display='none'; });
+});
+
+/* Delete all threads for current user */
+document.getElementById('deleteAllBtn').addEventListener('click',()=>{
+  if(!currentUser){ alert('Login first'); return; }
+  threads = threads.filter(t=>t.user!==currentUser);
+  saveAll();
+  renderThreads();
+});
+
+renderThreads();
+</script>
+</body>
+</html>

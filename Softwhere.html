@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Software - Advanced Dev Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --background: #0d1b2a;
+  --navbar-bg: #112d4e;
+  --accent: #7b61ff;
+  --accent-hover: #a084ff;
+  --text-light: #f0f0f5;
+  --card-bg: #112d4e;
+  --card-border: #2a3f6e;
+}
+
+/* Reset & Body */
+* { margin:0; padding:0; box-sizing:border-box; font-family: 'Poppins', sans-serif; }
+body { background: var(--background); color: var(--text-light); scroll-behavior: smooth; }
+
+/* Navbar (reuse from main page) */
+nav {
+    display:flex; justify-content:space-between; align-items:center;
+    padding:1rem 4rem; background:var(--navbar-bg); position:sticky; top:0; z-index:100;
+    box-shadow:0 2px 8px rgba(0,0,0,0.5);
+}
+nav .logo { font-size: 1.8rem; font-weight:700; color: var(--accent); cursor:pointer; transition:0.3s; }
+nav .logo:hover { color: var(--accent-hover); }
+nav ul { list-style:none; display:flex; gap:2rem; }
+nav ul li a { text-decoration:none; color: var(--text-light); font-weight:500; position:relative; }
+nav ul li a::after { content:''; position:absolute; width:0%; height:2px; background:var(--accent); left:0; bottom:0; transition:0.3s; }
+nav ul li a:hover::after { width:100%; }
+nav ul li a:hover { color: var(--accent-hover); }
+
+/* Page Header */
+.header {
+  text-align:center;
+  padding:4rem 2rem 2rem;
+}
+.header h1 { font-size:2.8rem; margin-bottom:1rem; }
+.header p { color: #bbb; font-size:1.1rem; max-width:700px; margin:0 auto; }
+
+/* Products Grid */
+.software-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+  gap:2rem;
+  width:90%;
+  max-width:1200px;
+  margin:3rem auto 6rem;
+}
+.software-card {
+  background: var(--card-bg);
+  border:1px solid var(--card-border);
+  border-radius:12px;
+  padding:1.8rem 1.5rem;
+  display:flex; flex-direction:column; justify-content:space-between;
+  transition: all 0.3s ease;
+}
+.software-card:hover { transform:translateY(-5px); border-color: var(--accent); }
+
+.software-card img { width:100%; height:180px; object-fit:cover; border-radius:8px; margin-bottom:1rem; }
+.software-card h3 { color:var(--accent); margin-bottom:0.5rem; font-size:1.3rem; }
+.software-card p { color:#bbb; font-size:1rem; flex:1; margin-bottom:1rem; }
+
+.download-btn {
+  background:var(--accent); color:var(--text-light); border:none;
+  padding:0.7rem 1.5rem; border-radius:8px; font-weight:600; cursor:pointer; text-align:center;
+  transition: all 0.25s ease;
+}
+.download-btn:hover { background:var(--accent-hover); transform:translateY(-2px); box-shadow:0 6px 12px rgba(0,0,0,0.3); }
+
+/* Footer */
+footer {
+  text-align:center; padding:2rem; background:var(--navbar-bg); border-top:1px solid var(--card-border); color:#bbb;
+}
+
+/* Responsive */
+@media(max-width:768px){
+  nav { padding:1rem 2rem; }
+  .header h1 { font-size:2.2rem; }
+  .header p { font-size:1rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+  <div class="logo">Advanced Dev Hub</div>
+  <ul>
+        <li><a href="Untitled-1.html">Home</a></li>
+        <li><a href="store.html">Store</a></li>
+        <li><a href="Softwhere.html">Softwhere</a></li>
+        <li><a href="Status.html">Status</a></li>
+        <li><a href="forms.html">Forum</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- Page Header -->
+<section class="header">
+  <h1>Download Our Software</h1>
+  <p>Explore our professional development tools and utilities. Click the download buttons to get started immediately.</p>
+</section>
+
+<!-- Software Products Grid -->
+<section class="software-grid">
+  <div class="software-card">
+    <img src="https://image2url.com/images/1759721745996-7e9eb6f1-1b2b-4374-8bf6-5a4cb028bb03.png" alt="dev Script Pack">
+    <h3>Secuirty Softwhere</h3>
+    <p>can scan your computer for any virus and and aslo tell you evreything about your computer also has are verey own firewall softwhere to stop any dowloads</p>
+    <button class="download-btn" onclick="window.location.href='https://gofile.io/d/OBDdTZ'">Download</button>
+  </div>
+  
+  <div class="software-card">
+    <img src="https://image2url.com/images/1759721745996-7e9eb6f1-1b2b-4374-8bf6-5a4cb028bb03.png" alt="Pro Script Pack">
+    <h3>Wifi Security</h3>
+    <p>Helps protect any wifi threats it will hide your public ip can shwo you evreything about your computer and more </p>
+    <button class="download-btn" onclick="window.location.href='https://gofile.io/d/EA3Jva'">Download</button>
+  </div>
+
+  <!-- Add more software cards as needed -->
+</section>
+
+<footer>
+  &copy; 2025 Advanced Dev Hub. All rights reserved.
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Loading - Advanced Dev Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --background:#0d1b2a;
+  --card-bg:#112d4e;
+  --card-border:#2a3f6e;
+  --accent:#7b61ff;
+  --accent-hover:#a084ff;
+  --text:#f0f0f5;
+  --muted:#bfc9e6;
+}
+body, html{
+  margin:0;
+  padding:0;
+  width:100%;
+  height:100%;
+  font-family:"Poppins",sans-serif;
+  background:var(--background);
+  color:var(--text);
+  overflow:hidden;
+}
+
+/* Centered Loader Container */
+.loader-container{
+  width:100%;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+/* Spinner */
+.spinner{
+  width:60px;
+  height:60px;
+  border:6px solid rgba(123,97,255,0.2);
+  border-top-color:var(--accent);
+  border-radius:50%;
+  animation:spin 1s linear infinite;
+  margin-bottom:1.5rem;
+}
+
+/* Spin animation */
+@keyframes spin{
+  0%{ transform:rotate(0deg); }
+  100%{ transform:rotate(360deg); }
+}
+
+/* Loading text */
+.loader-text{
+  font-size:1.2rem;
+  font-weight:600;
+  color:var(--accent);
+}
+
+/* Optional: fade-out effect for smooth transition */
+.loader-container.fade-out{
+  opacity:0;
+  transition:opacity .5s ease-out;
+}
+</style>
+</head>
+<body>
+
+<div class="loader-container" id="loader">
+  <div class="spinner"></div>
+  <div class="loader-text">Engine6.0...</div>
+</div>
+
+<script>
+// Simulate loading, then redirect
+window.addEventListener('load',()=>{
+  const loader = document.getElementById('loader');
+  setTimeout(()=>{
+    loader.classList.add('fade-out');
+    setTimeout(()=>{
+      window.location.href = 'Untitled-1.html'; // redirect after fade
+    },500);
+  },1500); // loading duration
+});
+</script>
+
+</body>
+</html>
